@@ -7,8 +7,8 @@
   "scripts": {
     "css:build": "tailwindcss -i ./src/styles/input.css -o ./src/styles/output.css --minify",
     "css:watch": "tailwindcss -i ./src/styles/input.css -o ./src/styles/output.css --watch",
-    "dev": "pnpm css:build && concurrently -k -n css,vite \"pnpm css:watch\" \"vite\"",
-    "build": "pnpm css:build && vite build",
+    "dev": "tailwindcss -i ./src/styles/input.css -o ./src/styles/output.css --minify && concurrently -k -n css,vite \"tailwindcss -i ./src/styles/input.css -o ./src/styles/output.css --watch\" \"vite\"",
+    "build": "tailwindcss -i ./src/styles/input.css -o ./src/styles/output.css --minify && vite build",
     "preview": "vite preview"
   },
   "dependencies": {

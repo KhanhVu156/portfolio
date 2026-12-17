@@ -36,5 +36,12 @@ public/         avatar.jpg
 ```
 
 ## Deploy
+
+### Render (static site)
+`render.yaml` is a Render Blueprint: Render dashboard → **New → Blueprint** → pick this repo → **Apply**.
+Manual setup works too: **New → Static Site**, build command
+`npx -y pnpm@10.12.1 install --frozen-lockfile && npx -y pnpm@10.12.1 run build`, publish directory `dist`.
+
+### GitHub Pages
 Pushing to `main` runs `.github/workflows/deploy.yml`, which builds and publishes `dist/` to GitHub Pages
 (Settings → Pages → Source: **GitHub Actions**).
