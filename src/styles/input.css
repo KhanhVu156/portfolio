@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+/* Dark mode bật bằng class .dark trên <html> */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  --color-brand: #007bff;
+  --color-brand-dark: #0056b3;
+  --color-brand-light: #00d4ff;
+  --color-night: #1e1e2f;
+  --color-night-card: #2a2a40;
+  --color-night-input: #3a3a50;
+  --animate-slide-down: slide-down 0.3s ease;
+
+  @keyframes slide-down {
+    from { transform: translateY(-50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body {
+    @apply bg-gray-100 text-gray-800 leading-relaxed transition-colors duration-300
+      dark:bg-night dark:text-gray-100;
+  }
+}
+
+@layer components {
+  .container-x { @apply mx-auto w-[90%] max-w-6xl; }
+  .section-title { @apply mb-8 text-center text-3xl font-bold; }
+  .btn {
+    @apply inline-block cursor-pointer rounded-full bg-white px-6 py-3 font-bold text-brand
+      transition duration-300 hover:-translate-y-1 hover:shadow-lg;
+  }
+  .btn-small {
+    @apply inline-flex cursor-pointer items-center gap-2 rounded-full bg-brand px-4 py-2 text-sm
+      text-white transition-colors hover:bg-brand-dark;
+  }
+  .field {
+    @apply rounded-md border border-gray-300 bg-white p-3 text-gray-800 outline-none
+      focus:border-brand dark:border-gray-600 dark:bg-night-input dark:text-gray-100;
+  }
+}
