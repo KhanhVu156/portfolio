@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { FaSun, FaMoon } from 'react-icons/fa'
+import { LuSun, LuMoon } from 'react-icons/lu'
 
 const links = ['home', 'about', 'projects', 'contact']
 
@@ -37,22 +37,20 @@ export default function Header() {
             ))}
           </ul>
         </nav>
-        <div className="flex items-center gap-2">
-          <FaSun className="text-yellow-500" />
-          <button
-            type="button"
-            role="switch"
-            aria-checked={dark}
-            aria-label="Toggle dark mode"
-            onClick={toggle}
-            className={`relative h-6 w-12 cursor-pointer rounded-full transition-colors duration-300 ${dark ? 'bg-brand' : 'bg-gray-300'}`}
-          >
-            <span
-              className={`absolute bottom-[3px] left-[3px] h-[18px] w-[18px] rounded-full bg-white transition-transform duration-300 ${dark ? 'translate-x-6' : ''}`}
-            />
-          </button>
-          <FaMoon className="text-gray-500 dark:text-gray-300" />
-        </div>
+        <button
+          type="button"
+          aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}
+          title={dark ? 'Light mode' : 'Dark mode'}
+          onClick={toggle}
+          className="relative flex h-10 w-10 cursor-pointer items-center justify-center overflow-hidden rounded-full border border-gray-200 text-gray-700 transition-colors duration-300 hover:border-brand hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand dark:border-gray-700 dark:text-gray-200 dark:hover:border-brand-light dark:hover:text-brand-light"
+        >
+          <LuSun
+            className={`absolute h-5 w-5 transition-all duration-500 ${dark ? 'rotate-90 scale-0 opacity-0' : 'rotate-0 scale-100 opacity-100'}`}
+          />
+          <LuMoon
+            className={`absolute h-5 w-5 transition-all duration-500 ${dark ? 'rotate-0 scale-100 opacity-100' : '-rotate-90 scale-0 opacity-0'}`}
+          />
+        </button>
       </div>
     </header>
   )
