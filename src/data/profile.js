@@ -4,8 +4,8 @@ export const profile = {
   name: 'Vu Duy Khanh',
   tagline: 'Embedded Engineer | IoT Developer | Web Enthusiast',
   about: [
-    "I'm currently a second-year student with a strong passion for programming. I have experience in embedded systems, web development, and IoT.",
-    "I'm also continuously learning and exploring new skills and technologies. Let's discover and build new things together!",
+    "I have a strong passion for programming, with hands-on experience in embedded systems, web development, and IoT.",
+    "I'm always learning and exploring new technologies. Let's build something great together!",
   ],
   skills: ['C/C++', 'Python', 'JavaScript', 'React', 'Node.js', 'Flask', 'Django', 'STM32', 'IoT Protocols', 'Embedded Linux'],
   email: 'dk1562006@gmail.com',
